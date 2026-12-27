@@ -2,7 +2,7 @@
 
 **SATHI** is an independent, lightweight personal AI assistant built with a modular, privacy-first architecture. This is a clean-room implementation inspired by general personal-assistant concepts; it is not a fork of J.A.R.V.I.S.
 
-## Current version: 0.4.0
+## Current version: 0.5.0
 
 ### Included
 - Local-only dashboard at `127.0.0.1:8765`
@@ -18,7 +18,8 @@
 - Memory records can be searched, updated, listed, and deleted by the user
 - Local Host and same-origin checks to reduce DNS-rebinding and cross-origin request risks
 - Basic browser security headers and request-size/type validation
-- Safe local command registry: `/help`, `/time`, and `/calc` (arithmetic only; no Python evaluation)
+- Safe command registry: `/help`, `/time`, `/calc`, and read-only `/search` (arithmetic only; no Python evaluation)
+- Read-only web search through DuckDuckGo HTML; queries are sent to DuckDuckGo and arbitrary user-supplied URLs are never fetched
 - Default-deny policy for unregistered and sensitive actions
 - Automated tests for memory storage, dashboard API CRUD, permissions, and request guards
 
@@ -47,6 +48,15 @@ python -m pytest -q
 
 ## Voice controls
 The dashboard offers optional Nepali (`ne-NP`) and English (`en-US`) voice input in supported browsers, plus spoken assistant replies when **Speak replies** is enabled. When speech recognition finishes, the recognized text is automatically submitted to SATHI; no extra Send click is needed. Microphone access starts only after the user presses the microphone button. Voice recognition is provided by the browser and may send audio to its speech service; it is not guaranteed to be offline. Speech output uses the browser's available voices, so voice quality and Nepali voice availability depend on the device and browser. Text input remains available when voice features are unsupported.
+
+## Web search
+Use an explicit command in the chat:
+
+```text
+/search Nepal latest news
+/search Python 3.15 features
+```
+Search uses DuckDuckGo's public HTML results, requires an internet connection, and sends the search terms to DuckDuckGo. It returns up to five titles, links, and snippets. SATHI does not automatically open result pages; check important claims at the original source.
 
 ## Memory commands
 ```text
@@ -84,12 +94,14 @@ sathi/
   security/permissions.py
   security/request_guard.py
   tools/registry.py
+  tools/web_search.py
   static/index.html
   static/styles.css
   static/app.js
 tests/
   test_memory.py
   test_memory_api.py
+  test_web_search.py
   test_permissions.py
   test_request_guard.py
 ```
@@ -107,7 +119,7 @@ tests/
 2. Intent router and modular tool registry (safe-command registry implemented)
 3. User-controlled long-term memory and preferences (commands + dashboard implemented; verify locally)
 4. Optional Nepali/English browser voice input and output (initial implementation; browser/device testing required)
-5. Browser/search integrations
+5. Read-only web search integration (initial implementation; provider/network testing required)
 6. Approval UI, audit log and settings
 7. Packaging, cross-platform testing and release
 
