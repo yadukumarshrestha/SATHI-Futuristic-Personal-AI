@@ -476,3 +476,11 @@ voiceAutoSpeak.addEventListener("change", saveVoiceSettings);
 document.querySelector("#audit-refresh").addEventListener("click", loadAuditLog);
 loadVoiceSettings();
 loadAuditLog();
+
+// Sidebar navigation active state.
+document.querySelectorAll(".nav-link").forEach((link) => {
+  link.addEventListener("click", () => {
+    document.querySelectorAll(".nav-link").forEach((item) => item.classList.remove("active"));
+    link.classList.add("active");
+  });
+});
