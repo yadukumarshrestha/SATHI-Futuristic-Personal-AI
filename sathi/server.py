@@ -112,14 +112,16 @@ class Handler(BaseHTTPRequestHandler):
             if not isinstance(payload, dict):
                 self._json(400, {"error": "Request body must be a JSON object."})
                 return
-            message = payload.get("message")
-            if not isinstance(message, str):
-                self._json(400, {"error": "Message must be text."})
-                return
-            message = message.strip()
-            if not message or len(message) > 4000:
-                self._json(400, {"error": "Please enter a message (up to 4000 characters)."})
-                return
+            message = None
+            if route == "/api/chat":
+                message = payload.get("message")
+                if not isinstance(message, str):
+                    self._json(400, {"error": "Message must be text."})
+                    return
+                message = message.strip()
+                if not message or len(message) > 4000:
+                    self._json(400, {"error": "Please enter a message (up to 4000 characters)."})
+                    return
         except (ValueError, UnicodeDecodeError):
             self._json(400, {"error": "Invalid request."})
             return
