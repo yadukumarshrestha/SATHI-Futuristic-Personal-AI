@@ -11,6 +11,7 @@
 - SQLite conversation history, restored when the dashboard is reopened
 - User-controlled long-term memories stored locally in SQLite
 - Memory dashboard to add, search, edit, and delete saved memories
+- Optional browser voice input (Nepali/English) and speech output, started only by the user
 - Explicit `/remember`, `/memories`, `/memory-search`, `/memory-update`, and `/forget ID` commands
 - Saved memories are added as context to local AI chats; memories are never automatically inferred or saved
 - Secret-pattern checks reject common password, API-key, token, and credential labels
@@ -43,6 +44,9 @@ The development server binds to localhost only. Do not expose it to your LAN or 
 pip install pytest
 python -m pytest -q
 ```
+
+## Voice controls
+The dashboard offers optional Nepali (`ne-NP`) and English (`en-US`) voice input in supported browsers, plus spoken assistant replies when **Speak replies** is enabled. Microphone access starts only after the user presses the microphone button. Voice recognition is provided by the browser and may send audio to its speech service; it is not guaranteed to be offline. Speech output uses the browser's available voices, so voice quality and Nepali voice availability depend on the device and browser. Text input remains available when voice features are unsupported.
 
 ## Memory commands
 ```text
@@ -102,7 +106,7 @@ tests/
 1. Core + dashboard + local model connection (implementation; runtime verification pending)
 2. Intent router and modular tool registry (safe-command registry implemented)
 3. User-controlled long-term memory and preferences (commands + dashboard implemented; verify locally)
-4. Optional Nepali/English voice input and output
+4. Optional Nepali/English browser voice input and output (initial implementation; browser/device testing required)
 5. Browser/search integrations
 6. Approval UI, audit log and settings
 7. Packaging, cross-platform testing and release
