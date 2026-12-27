@@ -16,6 +16,7 @@ def test_calculator_handles_division_by_zero():
 
 def test_help_and_unknown_command():
     assert "/calc" in run_command("/help")
+    assert "/search" in run_command("/help")
     assert "अज्ञात command" in run_command("/shutdown")
 
 
