@@ -86,3 +86,127 @@ input.addEventListener("keydown", (event) => {
 loadHistory();
 refreshStatus();
 setInterval(refreshStatus, 15000);
+
+
+// User-controlled long-term memory dashboard.
+const memoryForm = document.querySelector("#memory-form");
+const memoryCategory = document.querySelector("#memory-category");
+const memoryContent = document.querySelector("#memory-content");
+const memorySearch = document.querySelector("#memory-search");
+const memoryList = document.querySelector("#memory-list");
+const memoryStatus = document.querySelector("#memory-status");
+
+function setMemoryStatus(message, isError = false) {
+  memoryStatus.textContent = message;
+  memoryStatus.classList.toggle("error", isError);
+}
+
+async function memoryRequest(action, data = {}) {
+  const response = await fetch("/api/memories", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({action, ...data})
+  });
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error || "Memory request failed.");
+  return result;
+}
+
+function renderMemories(items) {
+  memoryList.replaceChildren();
+  if (!items.length) {
+    const empty = document.createElement("p");
+    empty.className = "memory-empty";
+    empty.textContent = "No saved memories found.";
+    memoryList.append(empty);
+    return;
+  }
+
+  for (const item of items) {
+    const card = document.createElement("article");
+    card.className = "memory-item";
+    const details = document.createElement("div");
+    details.className = "memory-details";
+    const category = document.createElement("strong");
+    category.textContent = item.category;
+    const content = document.createElement("p");
+    content.textContent = item.content;
+    const identifier = document.createElement("small");
+    identifier.textContent = "MEMORY #" + item.id;
+    details.append(category, content, identifier);
+
+    const actions = document.createElement("div");
+    actions.className = "memory-actions";
+    const edit = document.createElement("button");
+    edit.type = "button";
+    edit.textContent = "Edit";
+    edit.addEventListener("click", async () => {
+      const next = window.prompt("Edit this memory:", item.content);
+      if (next === null || next.trim() === "" || next === item.content) return;
+      try {
+        await memoryRequest("update", {id: item.id, content: next});
+        setMemoryStatus("Memory #" + item.id + " updated.");
+        await loadMemories();
+      } catch (error) {
+        setMemoryStatus(error.message, true);
+      }
+    });
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "danger";
+    remove.textContent = "Delete";
+    remove.addEventListener("click", async () => {
+      if (!window.confirm("Delete memory #" + item.id + "? This cannot be undone.")) return;
+      try {
+        await memoryRequest("delete", {id: item.id});
+        setMemoryStatus("Memory #" + item.id + " deleted.");
+        await loadMemories();
+      } catch (error) {
+        setMemoryStatus(error.message, true);
+      }
+    });
+    actions.append(edit, remove);
+    card.append(details, actions);
+    memoryList.append(card);
+  }
+}
+
+async function loadMemories() {
+  try {
+    const query = memorySearch.value.trim();
+    const response = await fetch("/api/memories" + (query ? "?q=" + encodeURIComponent(query) : ""));
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Could not load memories.");
+    renderMemories(Array.isArray(data.memories) ? data.memories : []);
+    if (!query) setMemoryStatus(data.memories.length + " saved memory item(s).");
+  } catch (error) {
+    setMemoryStatus(error.message, true);
+  }
+}
+
+memoryForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const category = memoryCategory.value.trim();
+  const content = memoryContent.value.trim();
+  if (!category || !content) return;
+  const saveButton = document.querySelector("#memory-save");
+  saveButton.disabled = true;
+  try {
+    const result = await memoryRequest("save", {category, content});
+    memoryForm.reset();
+    setMemoryStatus("Memory #" + result.id + " saved.");
+    await loadMemories();
+  } catch (error) {
+    setMemoryStatus(error.message, true);
+  } finally {
+    saveButton.disabled = false;
+  }
+});
+
+let memorySearchTimer;
+memorySearch.addEventListener("input", () => {
+  window.clearTimeout(memorySearchTimer);
+  memorySearchTimer = window.setTimeout(loadMemories, 180);
+});
+document.querySelector("#memory-refresh").addEventListener("click", loadMemories);
+loadMemories();
