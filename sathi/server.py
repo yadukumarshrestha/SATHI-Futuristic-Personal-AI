@@ -26,7 +26,7 @@ memory = MemoryStore(config.DB_PATH)
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "SATHI/0.3.0"
+    server_version = "SATHI/0.4.0"
 
     def _send(self, status, body, content_type="application/json; charset=utf-8"):
         encoded = body if isinstance(body, bytes) else body.encode("utf-8")
@@ -58,7 +58,7 @@ class Handler(BaseHTTPRequestHandler):
             self._json(200, {
                 "ok": True,
                 "assistant": "SATHI",
-                "version": "0.3.0",
+                "version": "0.4.0",
                 "ollama_available": is_available(config.OLLAMA_URL),
                 "model": config.OLLAMA_MODEL,
             })
