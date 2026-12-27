@@ -391,3 +391,84 @@ memorySearch.addEventListener("input", () => {
 });
 document.querySelector("#memory-refresh").addEventListener("click", loadMemories);
 loadMemories();
+
+
+// Persist voice preferences locally and show a privacy-conscious activity log.
+const settingsStatus = document.querySelector("#settings-status");
+const auditList = document.querySelector("#audit-list");
+
+async function saveVoiceSettings() {
+  settingsStatus.textContent = "Saving settings…";
+  try {
+    const response = await fetch("/api/settings", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({settings: {
+        voice_language: voiceLanguage.value,
+        voice_autospeak: voiceAutoSpeak.checked
+      }})
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Could not save settings.");
+    settingsStatus.textContent = "Settings saved on this device.";
+    await loadAuditLog();
+  } catch (error) {
+    settingsStatus.textContent = error.message;
+  }
+}
+
+async function loadVoiceSettings() {
+  try {
+    const response = await fetch("/api/settings");
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Could not load settings.");
+    voiceLanguage.value = data.settings.voice_language;
+    voiceAutoSpeak.checked = data.settings.voice_autospeak;
+    settingsStatus.textContent = "Settings loaded from this device.";
+  } catch (error) {
+    settingsStatus.textContent = error.message;
+  }
+}
+
+function renderAuditEvents(events) {
+  auditList.replaceChildren();
+  if (!events.length) {
+    const empty = document.createElement("p");
+    empty.className = "memory-empty";
+    empty.textContent = "No recorded activity yet.";
+    auditList.append(empty);
+    return;
+  }
+  for (const event of events) {
+    const row = document.createElement("article");
+    row.className = "audit-item";
+    const main = document.createElement("div");
+    const title = document.createElement("strong");
+    title.textContent = event.summary;
+    const meta = document.createElement("small");
+    meta.textContent = event.event_type + " · " + new Date(event.created_at).toLocaleString();
+    const outcome = document.createElement("span");
+    outcome.className = "audit-outcome " + event.outcome;
+    outcome.textContent = event.outcome.toUpperCase();
+    main.append(title, meta);
+    row.append(main, outcome);
+    auditList.append(row);
+  }
+}
+
+async function loadAuditLog() {
+  try {
+    const response = await fetch("/api/audit");
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Could not load activity.");
+    renderAuditEvents(Array.isArray(data.events) ? data.events : []);
+  } catch (error) {
+    auditList.textContent = error.message;
+  }
+}
+
+voiceLanguage.addEventListener("change", saveVoiceSettings);
+voiceAutoSpeak.addEventListener("change", saveVoiceSettings);
+document.querySelector("#audit-refresh").addEventListener("click", loadAuditLog);
+loadVoiceSettings();
+loadAuditLog();
