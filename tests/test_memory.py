@@ -55,10 +55,14 @@ def test_memory_update_and_search(tmp_path):
     assert store.update_memory(999, "No such memory") is False
 
 
-def test_memory_search_treats_wildcards_as_text(tmp_path):
+def test_memory_search_treats_wildcards_as_literal_text(tmp_path):
     store = MemoryStore(tmp_path / "test.sqlite3")
-    store.save_memory("note", "Uses 100% free tools")
-    assert store.search_memories("%") == []
+    matching_id = store.save_memory("note", "Uses 100% free tools")
+    store.save_memory("note", "Uses free tools")
+
+    # Percent is searched as a literal character, not as an SQL wildcard.
+    results = store.search_memories("%")
+    assert [item["id"] for item in results] == [matching_id]
 
 
 def test_memory_validation_and_limit(tmp_path):
