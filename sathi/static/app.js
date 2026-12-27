@@ -3,6 +3,128 @@ const input = document.querySelector("#prompt");
 const send = document.querySelector("#send");
 const messages = document.querySelector("#messages");
 
+const voiceStart = document.querySelector("#voice-start");
+const voiceStop = document.querySelector("#voice-stop");
+const voiceLanguage = document.querySelector("#voice-language");
+const voiceAutoSpeak = document.querySelector("#voice-autospeak");
+const voiceStatus = document.querySelector("#voice-status");
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+let activeRecognition = null;
+let recognizedText = "";
+
+function setVoiceStatus(message, isError = false) {
+  voiceStatus.textContent = message;
+  voiceStatus.classList.toggle("error", isError);
+}
+
+function speakText(text) {
+  if (!("speechSynthesis" in window) || typeof window.SpeechSynthesisUtterance !== "function") {
+    setVoiceStatus("Speech output is not supported by this browser.", true);
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = voiceLanguage.value;
+  const voices = window.speechSynthesis.getVoices();
+  const preferredVoice = voices.find((voice) => voice.lang.toLowerCase() === voiceLanguage.value.toLowerCase())
+    || voices.find((voice) => voice.lang.toLowerCase().startsWith(voiceLanguage.value.slice(0, 2).toLowerCase()));
+  if (preferredVoice) utterance.voice = preferredVoice;
+  utterance.onstart = () => setVoiceStatus("SATHI is speaking…");
+  utterance.onend = () => setVoiceStatus("Voice output finished.");
+  utterance.onerror = () => setVoiceStatus("Could not play the voice response.", true);
+  window.speechSynthesis.speak(utterance);
+}
+
+function stopVoice() {
+  if (activeRecognition) {
+    activeRecognition.stop();
+    activeRecognition = null;
+  }
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  voiceStart.classList.remove("recording");
+  voiceStart.textContent = "🎙";
+  voiceStart.setAttribute("aria-label", "Start voice input");
+  voiceStop.disabled = true;
+  setVoiceStatus("Voice stopped.");
+}
+
+function startVoiceInput() {
+  if (!SpeechRecognition) {
+    setVoiceStatus("Voice input is not supported here. Try a recent Chrome or Edge browser.", true);
+    return;
+  }
+  if (activeRecognition) {
+    stopVoice();
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+  activeRecognition = recognition;
+  recognizedText = "";
+  recognition.lang = voiceLanguage.value;
+  recognition.continuous = false;
+  recognition.interimResults = true;
+  voiceStart.classList.add("recording");
+  voiceStart.textContent = "■";
+  voiceStart.setAttribute("aria-label", "Stop voice input");
+  voiceStop.disabled = false;
+  setVoiceStatus("Listening… Speak now.");
+
+  recognition.onresult = (event) => {
+    let interim = "";
+    for (let index = event.resultIndex; index < event.results.length; index += 1) {
+      const transcript = event.results[index][0].transcript;
+      if (event.results[index].isFinal) recognizedText += transcript;
+      else interim += transcript;
+    }
+    if (interim) setVoiceStatus("Hearing: " + interim);
+    if (recognizedText.trim()) input.value = recognizedText.trim();
+  };
+  recognition.onerror = (event) => {
+    const messages = {
+      "not-allowed": "Microphone permission was denied. Allow microphone access in your browser.",
+      "no-speech": "No speech detected. Press the microphone and try again.",
+      "audio-capture": "No microphone was found. Check your microphone connection.",
+      "network": "Speech recognition network service failed. Check your internet connection."
+    };
+    setVoiceStatus(messages[event.error] || ("Voice input error: " + event.error), true);
+  };
+  recognition.onend = () => {
+    if (activeRecognition !== recognition) return;
+    activeRecognition = null;
+    voiceStart.classList.remove("recording");
+    voiceStart.textContent = "🎙";
+    voiceStart.setAttribute("aria-label", "Start voice input");
+    voiceStop.disabled = true;
+    if (recognizedText.trim()) {
+      input.value = recognizedText.trim();
+      input.focus();
+      setVoiceStatus("Speech captured. Review the text, then press Send.");
+    } else if (!voiceStatus.classList.contains("error")) {
+      setVoiceStatus("No speech captured. Press the microphone to try again.");
+    }
+  };
+
+  try {
+    recognition.start();
+  } catch (error) {
+    activeRecognition = null;
+    voiceStart.classList.remove("recording");
+    voiceStart.textContent = "🎙";
+    voiceStop.disabled = true;
+    setVoiceStatus("Could not start microphone: " + error.message, true);
+  }
+}
+
+voiceStart.addEventListener("click", startVoiceInput);
+voiceStop.addEventListener("click", stopVoice);
+voiceLanguage.addEventListener("change", () => {
+  if (activeRecognition) stopVoice();
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  setVoiceStatus("Voice language set to " + (voiceLanguage.value === "ne-NP" ? "Nepali" : "English") + ".");
+});
+
+
 function addMessage(role, content) {
   const row = document.createElement("div");
   row.className = `message ${role}`;
@@ -16,6 +138,7 @@ function addMessage(role, content) {
   row.append(avatar, bubble);
   messages.append(row);
   messages.scrollTop = messages.scrollHeight;
+  if (role === "assistant" && voiceAutoSpeak.checked) speakText(content);
 }
 
 async function loadHistory() {
