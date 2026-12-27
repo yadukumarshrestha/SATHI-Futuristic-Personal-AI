@@ -1,11 +1,11 @@
 # SATHI — Futuristic Personal AI
 
-**SATHI** is an independent, lightweight personal AI assistant built with a modular, privacy-first architecture. This is a clean-room implementation inspired by general personal-assistant concepts; it is not a fork of J.A.R.V.I.S.
+**SATHI** is an independent, lightweight personal AI assistant with a futuristic HUD-inspired command-center dashboard and a modular, privacy-first architecture. This is a clean-room implementation inspired by general personal-assistant concepts; it is not a fork of J.A.R.V.I.S.
 
 ## Current version: 0.6.0
 
 ### Included
-- Local-only dashboard at `127.0.0.1:8765`
+- Responsive JARVIS-inspired HUD dashboard with sidebar navigation, animated neural core, chat workspace, memory vault, voice settings, permission gate and audit log\n- Local-only dashboard at `127.0.0.1:8765`
 - Python standard-library backend (no mandatory runtime dependencies)
 - Optional local Ollama model connection
 - SQLite conversation history, restored when the dashboard is reopened
