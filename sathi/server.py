@@ -128,11 +128,18 @@ class Handler(BaseHTTPRequestHandler):
             action = payload.get("action")
             try:
                 if action == "save":
-                    memory_id = memory.save_memory(payload.get("category", ""), payload.get("content", ""))
+                    category = payload.get("category", "")
+                    content = payload.get("content", "")
+                    if not isinstance(category, str) or not isinstance(content, str):
+                        raise ValueError("Category and memory content must be text.")
+                    memory_id = memory.save_memory(category, content)
                     self._json(201, {"ok": True, "id": memory_id})
                 elif action == "update":
                     memory_id = int(payload.get("id", 0))
-                    updated = memory.update_memory(memory_id, payload.get("content", ""))
+                    content = payload.get("content", "")
+                    if not isinstance(content, str):
+                        raise ValueError("Memory content must be text.")
+                    updated = memory.update_memory(memory_id, content)
                     if not updated:
                         self._json(404, {"error": "Memory not found."})
                     else:
