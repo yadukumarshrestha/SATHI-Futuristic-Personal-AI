@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d1c">
+  <title>SATHI — Personal AI</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/"><span class="brand-mark">S</span><span>SATHI<small>PERSONAL INTELLIGENCE</small></span></a>
+      <div class="system-status"><i id="status-dot"></i><span id="status-text">Checking systems…</span></div>
+    </header>
+    <section class="hero">
+      <div class="eyebrow"><span></span> YOUR PERSONAL AI SPACE</div>
+      <h1>Good to see you.</h1>
+      <p class="subtitle">A new kind of intelligence, built around you.</p>
+      <div class="orb-wrap" aria-hidden="true"><div class="orb"><div class="orb-core"></div><div class="orb-ring ring-one"></div><div class="orb-ring ring-two"></div><div class="orb-ring ring-three"></div></div></div>
+      <div class="assistant-label">SATHI <span>·</span> READY TO LISTEN</div>
+    </section>
+    <section class="chat-panel">
+      <div class="panel-heading"><div><span class="live-dot"></span> CONVERSATION</div><span class="model-label" id="model-label">LOCAL AI</span></div>
+      <div id="messages" class="messages" aria-live="polite">
+        <div class="message assistant"><div class="avatar">S</div><div class="bubble"><b>Namaste! म SATHI हुँ।</b><p>आज म के सहयोग गरूँ? नेपाली वा English मा कुरा गर्न सक्छौँ।</p></div></div>
+      </div>
+      <form id="chat-form" class="composer">
+        <label class="sr-only" for="prompt">Message SATHI</label>
+        <textarea id="prompt" rows="1" placeholder="Message SATHI…" maxlength="4000"></textarea>
+        <button id="send" type="submit" aria-label="Send message"><span>↑</span></button>
+      </form>
+      <p class="privacy-note">LOCAL DEVELOPMENT MODE <span>·</span> SENSITIVE ACTIONS REQUIRE APPROVAL</p>
+    </section>
+    <footer>Designed with care <span>·</span> SATHI v0.1.0</footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
