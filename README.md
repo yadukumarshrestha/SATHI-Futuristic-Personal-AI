@@ -46,7 +46,7 @@ python -m pytest -q
 ```
 
 ## Voice controls
-The dashboard offers optional Nepali (`ne-NP`) and English (`en-US`) voice input in supported browsers, plus spoken assistant replies when **Speak replies** is enabled. Microphone access starts only after the user presses the microphone button. Voice recognition is provided by the browser and may send audio to its speech service; it is not guaranteed to be offline. Speech output uses the browser's available voices, so voice quality and Nepali voice availability depend on the device and browser. Text input remains available when voice features are unsupported.
+The dashboard offers optional Nepali (`ne-NP`) and English (`en-US`) voice input in supported browsers, plus spoken assistant replies when **Speak replies** is enabled. When speech recognition finishes, the recognized text is automatically submitted to SATHI; no extra Send click is needed. Microphone access starts only after the user presses the microphone button. Voice recognition is provided by the browser and may send audio to its speech service; it is not guaranteed to be offline. Speech output uses the browser's available voices, so voice quality and Nepali voice availability depend on the device and browser. Text input remains available when voice features are unsupported.
 
 ## Memory commands
 ```text
