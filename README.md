@@ -2,7 +2,7 @@
 
 **SATHI** is an independent, lightweight personal AI assistant built with a modular, privacy-first architecture. This is a clean-room implementation inspired by general personal-assistant concepts; it is not a fork of J.A.R.V.I.S.
 
-## Current version: 0.1.1
+## Current version: 0.1.2
 
 ### Included
 - Local-only dashboard at `127.0.0.1:8765`
@@ -17,7 +17,7 @@
 ## Requirements
 - Python 3.11+
 - Optional: Ollama running at `http://127.0.0.1:11434`
-- Suggested lightweight model: `ollama pull qwen2.5:3b`
+- Default lightweight model: `ollama pull qwen2.5:1.5b`
 
 ## Run locally
 ```bash
