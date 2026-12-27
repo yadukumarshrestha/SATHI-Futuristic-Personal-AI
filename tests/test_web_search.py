@@ -55,3 +55,34 @@ def test_search_command_uses_injected_provider():
 
 def test_search_command_requires_query():
     assert "ढाँचा" in run_command("/search")
+
+
+
+def test_parse_bing_rss_results():
+    xml = """<?xml version="1.0"?>
+    <rss version="2.0"><channel><item>
+      <title>Example news</title>
+      <link>https://example.com/news</link>
+      <description>A useful news summary.</description>
+    </item></channel></rss>"""
+    from sathi.tools.web_search import parse_bing_rss
+    assert parse_bing_rss(xml) == [{
+        "title": "Example news",
+        "url": "https://example.com/news",
+        "snippet": "A useful news summary.",
+    }]
+
+
+def test_search_falls_back_to_bing_when_duckduckgo_fails(monkeypatch):
+    import sathi.tools.web_search as module
+
+    def blocked(query, limit):
+        raise SearchError("DuckDuckGo blocked")
+
+    def fallback(query, limit):
+        assert query == "Nepal latest news"
+        return [{"title": "Fallback result", "url": "https://example.com", "snippet": "RSS"}]
+
+    monkeypatch.setattr(module, "_duckduckgo_search", blocked)
+    monkeypatch.setattr(module, "_bing_rss_search", fallback)
+    assert module.search_web("Nepal latest news")[0]["title"] == "Fallback result"
