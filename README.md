@@ -2,13 +2,15 @@
 
 **SATHI** is an independent, lightweight personal AI assistant built with a modular, privacy-first architecture. This is a clean-room implementation inspired by general personal-assistant concepts; it is not a fork of J.A.R.V.I.S.
 
-## Current version: 0.2.0
+## Current version: 0.3.0
 
 ### Included
 - Local-only dashboard at `127.0.0.1:8765`
 - Python standard-library backend (no mandatory runtime dependencies)
 - Optional local Ollama model connection
 - SQLite conversation history, restored when the dashboard is reopened
+- User-controlled long-term memories stored locally in SQLite
+- Explicit `/remember`, `/memories`, and `/forget ID` commands; saved memories are added as context to local AI chats
 - Local Host and same-origin checks to reduce DNS-rebinding and cross-origin request risks
 - Basic browser security headers and request-size/type validation
 - Safe local command registry: `/help`, `/time`, and `/calc` (arithmetic only; no Python evaluation)
@@ -85,7 +87,7 @@ tests/
 1. Core + dashboard + local model connection (implemented; runtime verification pending)
 2. Intent router and modular tool registry (starter safe-command registry implemented)
 3. Optional Nepali/English voice input and output
-4. User-controlled long-term memory and preferences
+4. User-controlled long-term memory and preferences (basic local commands implemented)
 5. Browser/search integrations
 6. Approval UI, audit log and settings
 7. Packaging, cross-platform testing and release
