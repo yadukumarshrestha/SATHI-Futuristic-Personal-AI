@@ -2,7 +2,7 @@
 
 **SATHI** is an independent, lightweight personal AI assistant built with a modular, privacy-first architecture. This is a clean-room implementation inspired by general personal-assistant concepts; it is not a fork of J.A.R.V.I.S.
 
-## Current version: 0.1.3
+## Current version: 0.2.0
 
 ### Included
 - Local-only dashboard at `127.0.0.1:8765`
