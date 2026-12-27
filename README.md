@@ -2,13 +2,17 @@
 
 **SATHI** is an independent, lightweight personal AI assistant built with a modular, privacy-first architecture. This is a clean-room implementation inspired by general personal-assistant concepts; it is not a fork of J.A.R.V.I.S.
 
-## Phase 1 foundation
+## Current version: 0.1.1
+
+### Included
 - Local-only dashboard at `127.0.0.1:8765`
 - Python standard-library backend (no mandatory runtime dependencies)
 - Optional local Ollama model connection
-- SQLite conversation history
+- SQLite conversation history, restored when the dashboard is reopened
+- Local Host and same-origin checks to reduce DNS-rebinding and cross-origin request risks
+- Basic browser security headers and request-size/type validation
 - Default-deny policy for unregistered and sensitive actions
-- Basic automated tests
+- Automated tests for memory, permissions, and request guards
 
 ## Requirements
 - Python 3.11+
@@ -19,13 +23,19 @@
 ```bash
 python -m venv .venv
 # Windows
-.venv\Scripts\activate
+.venv\\Scripts\\activate
 pip install -r requirements.txt
 python -m sathi
 ```
 Open http://127.0.0.1:8765
 
-The development server binds to localhost only. Do not expose it to your LAN or the public internet.
+The development server binds to localhost only. Do not expose it to your LAN or the public internet. The local Host/Origin checks are defense-in-depth, not a replacement for authentication if the architecture changes.
+
+## Run tests
+```bash
+pip install pytest
+python -m pytest -q
+```
 
 ## Architecture
 ```text
@@ -51,10 +61,14 @@ sathi/
   ai/ollama.py
   memory/store.py
   security/permissions.py
+  security/request_guard.py
   static/index.html
   static/styles.css
   static/app.js
 tests/
+  test_memory.py
+  test_permissions.py
+  test_request_guard.py
 ```
 
 ## Security principles
@@ -66,7 +80,7 @@ tests/
 - This is an early development foundation, not a security-certified product.
 
 ## Roadmap
-1. Core + dashboard + local model connection (current)
+1. Core + dashboard + local model connection (implemented; runtime verification pending)
 2. Intent router and modular tool registry
 3. Optional Nepali/English voice input and output
 4. User-controlled long-term memory and preferences
