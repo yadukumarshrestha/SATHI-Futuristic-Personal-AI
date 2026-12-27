@@ -11,6 +11,7 @@ from .memory.store import MemoryStore
 from .security.request_guard import allowed_host, allowed_origin
 from .tools.registry import run_command
 from .tools.web_search import search_web
+from .state import LocalStateStore
 
 STATIC_DIR = Path(__file__).parent / "static"
 SYSTEM_PROMPT = (
@@ -24,6 +25,7 @@ SYSTEM_PROMPT = (
     "Never ask for passwords or API keys."
 )
 memory = MemoryStore(config.DB_PATH)
+local_state = LocalStateStore(config.DB_PATH)
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -75,6 +77,12 @@ class Handler(BaseHTTPRequestHandler):
             except ValueError as exc:
                 self._json(400, {"error": str(exc)})
             return
+        if path == "/api/settings":
+            self._json(200, {"settings": local_state.get_settings()})
+            return
+        if path == "/api/audit":
+            self._json(200, {"events": local_state.list_audit_events()})
+            return
 
         relative = "index.html" if path == "/" else path.lstrip("/")
         target = (STATIC_DIR / relative).resolve()
@@ -94,7 +102,7 @@ class Handler(BaseHTTPRequestHandler):
             self._json(403, {"error": "Cross-origin requests are not allowed."})
             return
         route = urlparse(self.path).path
-        if route not in ("/api/chat", "/api/memories"):
+        if route not in ("/api/chat", "/api/memories", "/api/settings"):
             self._json(404, {"error": "Not found"})
             return
         if self.headers.get_content_type() != "application/json":
@@ -127,6 +135,16 @@ class Handler(BaseHTTPRequestHandler):
             self._json(400, {"error": "Invalid request."})
             return
 
+        if route == "/api/settings":
+            try:
+                settings = payload.get("settings")
+                updated = local_state.update_settings(settings)
+                local_state.add_audit_event("settings.updated", "Updated assistant settings")
+                self._json(200, {"ok": True, "settings": updated})
+            except (TypeError, ValueError) as exc:
+                self._json(400, {"error": str(exc)})
+            return
+
         if route == "/api/memories":
             action = payload.get("action")
             try:
@@ -136,6 +154,7 @@ class Handler(BaseHTTPRequestHandler):
                     if not isinstance(category, str) or not isinstance(content, str):
                         raise ValueError("Category and memory content must be text.")
                     memory_id = memory.save_memory(category, content)
+                    local_state.add_audit_event("memory.created", f"Created memory #{memory_id}")
                     self._json(201, {"ok": True, "id": memory_id})
                 elif action == "update":
                     memory_id = int(payload.get("id", 0))
@@ -146,10 +165,12 @@ class Handler(BaseHTTPRequestHandler):
                     if not updated:
                         self._json(404, {"error": "Memory not found."})
                     else:
+                        local_state.add_audit_event("memory.updated", f"Updated memory #{memory_id}")
                         self._json(200, {"ok": True, "id": memory_id})
                 elif action == "delete":
                     memory_id = int(payload.get("id", 0))
                     if memory.delete_memory(memory_id):
+                        local_state.add_audit_event("memory.deleted", f"Deleted memory #{memory_id}")
                         self._json(200, {"ok": True, "id": memory_id})
                     else:
                         self._json(404, {"error": "Memory not found."})
@@ -162,6 +183,9 @@ class Handler(BaseHTTPRequestHandler):
         memory.add_message("user", message)
         tool_reply = run_command(message, memory, web_searcher=search_web)
         if tool_reply is not None:
+            command_name = message.split(maxsplit=1)[0].lower()
+            outcome = "error" if any(term in tool_reply.lower() for term in ("could not", "failed", "सकिएन", "भेटिएन")) else "success"
+            local_state.add_audit_event("command." + command_name.lstrip("/"), "Ran " + command_name, outcome)
             memory.add_message("assistant", tool_reply)
             self._json(200, {"reply": tool_reply, "provider": "local-tool"})
             return
