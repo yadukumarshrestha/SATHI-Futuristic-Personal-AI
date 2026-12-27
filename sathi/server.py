@@ -20,7 +20,7 @@ memory = MemoryStore(config.DB_PATH)
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "SATHI/0.1"
+    server_version = "SATHI/0.1.1"
 
     def _send(self, status, body, content_type="application/json; charset=utf-8"):
         encoded = body if isinstance(body, bytes) else body.encode("utf-8")
