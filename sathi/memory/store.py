@@ -114,14 +114,14 @@ class MemoryStore:
         if not query or len(query) > 100:
             raise ValueError("Search text must be between 1 and 100 characters.")
         limit = max(1, min(int(limit), 50))
-        escaped = query.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
         with self._connect() as db:
             rows = db.execute(
                 """SELECT id, category, content, created_at, updated_at
                    FROM user_memories
-                   WHERE category LIKE ? ESCAPE '\\' OR content LIKE ? ESCAPE '\\'
+                   WHERE instr(lower(category), lower(?)) > 0
+                      OR instr(lower(content), lower(?)) > 0
                    ORDER BY id DESC LIMIT ?""",
-                (f"%{escaped}%", f"%{escaped}%", limit)
+                (query, query, limit)
             ).fetchall()
         return [dict(row) for row in rows]
 
