@@ -98,8 +98,8 @@ function startVoiceInput() {
     voiceStop.disabled = true;
     if (recognizedText.trim()) {
       input.value = recognizedText.trim();
-      input.focus();
-      setVoiceStatus("Speech captured. Review the text, then press Send.");
+      setVoiceStatus("Speech captured. Sending to SATHI…");
+      form.requestSubmit();
     } else if (!voiceStatus.classList.contains("error")) {
       setVoiceStatus("No speech captured. Press the microphone to try again.");
     }
