@@ -8,6 +8,7 @@ import mimetypes
 from . import config
 from .ai.ollama import chat as ollama_chat, is_available
 from .memory.store import MemoryStore
+from .security.request_guard import allowed_host, allowed_origin
 
 STATIC_DIR = Path(__file__).parent / "static"
 SYSTEM_PROMPT = (
@@ -27,6 +28,9 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(encoded)))
         self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("X-Frame-Options", "DENY")
+        self.send_header("Referrer-Policy", "no-referrer")
+        self.send_header("Content-Security-Policy", "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'")
         self.send_header("Cache-Control", "no-store")
         self.end_headers()
         self.wfile.write(encoded)
@@ -34,13 +38,21 @@ class Handler(BaseHTTPRequestHandler):
     def _json(self, status, payload):
         self._send(status, json.dumps(payload, ensure_ascii=False))
 
+    def _request_is_local(self):
+        if not allowed_host(self.headers.get("Host", ""), config.PORT):
+            self._json(403, {"error": "Only localhost requests are allowed."})
+            return False
+        return True
+
     def do_GET(self):
+        if not self._request_is_local():
+            return
         path = urlparse(self.path).path
         if path == "/api/health":
             self._json(200, {
                 "ok": True,
                 "assistant": "SATHI",
-                "version": "0.1.0",
+                "version": "0.1.1",
                 "ollama_available": is_available(config.OLLAMA_URL),
                 "model": config.OLLAMA_MODEL,
             })
@@ -61,20 +73,39 @@ class Handler(BaseHTTPRequestHandler):
         self._send(200, target.read_bytes(), content_type + "; charset=utf-8")
 
     def do_POST(self):
+        if not self._request_is_local():
+            return
+        if not allowed_origin(self.headers.get("Origin"), config.PORT):
+            self._json(403, {"error": "Cross-origin requests are not allowed."})
+            return
         if urlparse(self.path).path != "/api/chat":
             self._json(404, {"error": "Not found"})
+            return
+        if self.headers.get_content_type() != "application/json":
+            self._json(415, {"error": "Content-Type must be application/json."})
             return
         try:
             length = int(self.headers.get("Content-Length", "0"))
             if length < 2 or length > 20000:
                 self._json(400, {"error": "Message size must be between 2 and 20000 bytes."})
                 return
-            payload = json.loads(self.rfile.read(length).decode("utf-8"))
-            message = str(payload.get("message", "")).strip()
+            raw = self.rfile.read(length)
+            if len(raw) != length:
+                self._json(400, {"error": "Incomplete request body."})
+                return
+            payload = json.loads(raw.decode("utf-8"))
+            if not isinstance(payload, dict):
+                self._json(400, {"error": "Request body must be a JSON object."})
+                return
+            message = payload.get("message")
+            if not isinstance(message, str):
+                self._json(400, {"error": "Message must be text."})
+                return
+            message = message.strip()
             if not message or len(message) > 4000:
                 self._json(400, {"error": "Please enter a message (up to 4000 characters)."})
                 return
-        except (ValueError, UnicodeDecodeError, json.JSONDecodeError):
+        except (ValueError, UnicodeDecodeError):
             self._json(400, {"error": "Invalid request."})
             return
 
@@ -105,6 +136,6 @@ def run():
     try:
         server.serve_forever()
     except KeyboardInterrupt:
-        print("\nStopping SATHI...")
+        print("\\nStopping SATHI...")
     finally:
         server.server_close()
