@@ -21,3 +21,24 @@ def test_help_and_unknown_command():
 
 def test_normal_message_is_not_a_tool():
     assert run_command("नमस्ते SATHI") is None
+
+
+def test_memory_commands_save_list_and_forget(tmp_path):
+    from sathi.memory.store import MemoryStore
+
+    store = MemoryStore(tmp_path / "commands.sqlite3")
+    saved = run_command("/remember preference: prefers Nepali", store)
+    assert "सुरक्षित भयो" in saved
+    listed = run_command("/memories", store)
+    assert "prefers Nepali" in listed
+    memory_id = store.list_memories()[0]["id"]
+    assert "हटाइयो" in run_command(f"/forget {memory_id}", store)
+    assert store.list_memories() == []
+
+
+def test_memory_command_requires_category_and_content(tmp_path):
+    from sathi.memory.store import MemoryStore
+
+    store = MemoryStore(tmp_path / "commands.sqlite3")
+    assert "ढाँचा" in run_command("/remember incomplete", store)
+    assert "password" in run_command("/remember password: abc123", store)
