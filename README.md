@@ -2,7 +2,7 @@
 
 **SATHI** is an independent, lightweight personal AI assistant built with a modular, privacy-first architecture. This is a clean-room implementation inspired by general personal-assistant concepts; it is not a fork of J.A.R.V.I.S.
 
-## Current version: 0.3.0
+## Current version: 0.4.0
 
 ### Included
 - Local-only dashboard at `127.0.0.1:8765`
@@ -10,7 +10,10 @@
 - Optional local Ollama model connection
 - SQLite conversation history, restored when the dashboard is reopened
 - User-controlled long-term memories stored locally in SQLite
-- Explicit `/remember`, `/memories`, and `/forget ID` commands; saved memories are added as context to local AI chats
+- Explicit `/remember`, `/memories`, `/memory-search`, `/memory-update`, and `/forget ID` commands
+- Saved memories are added as context to local AI chats; memories are never automatically inferred or saved
+- Secret-pattern checks reject common password, API-key, token, and credential labels
+- Memory records can be searched, updated, listed, and deleted by the user
 - Local Host and same-origin checks to reduce DNS-rebinding and cross-origin request risks
 - Basic browser security headers and request-size/type validation
 - Safe local command registry: `/help`, `/time`, and `/calc` (arithmetic only; no Python evaluation)
@@ -21,7 +24,6 @@
 - Python 3.11+
 - Optional: Ollama running at `http://127.0.0.1:11434`
 - Default lightweight model: `ollama pull qwen2.5:1.5b`
-- Short-response tuning and Nepali-language instructions for more consistent Devanagari replies
 
 ## Run locally
 ```bash
@@ -40,6 +42,16 @@ The development server binds to localhost only. Do not expose it to your LAN or 
 pip install pytest
 python -m pytest -q
 ```
+
+## Memory commands
+```text
+/remember preference: prefers Nepali replies
+/memories
+/memory-search Nepali
+/memory-update 1: prefers concise Nepali replies
+/forget 1
+```
+Memories are saved only when the user explicitly invokes `/remember`. Do not store passwords, API keys, tokens, or secrets. The SQLite database is stored locally at `data/sathi.sqlite3` by default.
 
 ## Architecture
 ```text
@@ -66,6 +78,7 @@ sathi/
   memory/store.py
   security/permissions.py
   security/request_guard.py
+  tools/registry.py
   static/index.html
   static/styles.css
   static/app.js
@@ -84,10 +97,10 @@ tests/
 - This is an early development foundation, not a security-certified product.
 
 ## Roadmap
-1. Core + dashboard + local model connection (implemented; runtime verification pending)
-2. Intent router and modular tool registry (starter safe-command registry implemented)
-3. Optional Nepali/English voice input and output
-4. User-controlled long-term memory and preferences (basic local commands implemented)
+1. Core + dashboard + local model connection (implementation; runtime verification pending)
+2. Intent router and modular tool registry (safe-command registry implemented)
+3. User-controlled long-term memory and preferences (basic commands implemented; search/update added)
+4. Optional Nepali/English voice input and output
 5. Browser/search integrations
 6. Approval UI, audit log and settings
 7. Packaging, cross-platform testing and release
