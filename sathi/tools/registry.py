@@ -3,6 +3,8 @@ import ast
 import operator
 from datetime import datetime
 
+from .web_search import SearchError, search_web
+
 
 class ToolError(ValueError):
     """Raised when a tool command is invalid or unsafe."""
@@ -55,7 +57,7 @@ def _calculate(expression: str):
     return result
 
 
-def run_command(message: str, memory_store=None):
+def run_command(message: str, memory_store=None, web_searcher=None):
     """Run an explicitly invoked allowlisted command; return None for normal chat."""
     command, _, argument = message.strip().partition(" ")
     command = command.lower()
@@ -63,6 +65,7 @@ def run_command(message: str, memory_store=None):
         return ("SATHI commands:\\n"
                 "/time — show your computer's local date and time\\n"
                 "/calc 12 * (5 + 3) — calculate basic arithmetic\\n"
+                "/search Nepal latest news — search the web\\n"
                 "/remember preference: prefers Nepali replies — save a memory\\n"
                 "/memories — list saved memories\\n"
                 "/memory-search Nepali — search saved memories\\n"
@@ -78,6 +81,21 @@ def run_command(message: str, memory_store=None):
             return "उत्तर: " + str(_calculate(argument.strip()))
         except ToolError as exc:
             return "गणना गर्न सकिएन: " + str(exc)
+    if command == "/search":
+        if not argument.strip():
+            return "ढाँचा: /search खोज्नुपर्ने विषय"
+        try:
+            results = (web_searcher or search_web)(argument.strip())
+            lines = [f'वेब खोज: "{argument.strip()}"']
+            for index, item in enumerate(results, 1):
+                lines.append(f"{index}. {item['title']}")
+                lines.append(f"   {item['url']}")
+                if item.get("snippet"):
+                    lines.append(f"   {item['snippet']}")
+            lines.append("नोट: यी खोज नतिजाका snippets हुन्; महत्वपूर्ण तथ्य मूल स्रोतमा जाँच गर्नुहोस्।")
+            return "\\n".join(lines)
+        except SearchError as exc:
+            return "वेब खोज गर्न सकिएन: " + str(exc)
     if command == "/remember":
         if memory_store is None:
             return "Memory service उपलब्ध छैन।"
