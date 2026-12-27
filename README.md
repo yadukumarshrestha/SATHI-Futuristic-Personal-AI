@@ -10,6 +10,7 @@
 - Optional local Ollama model connection
 - SQLite conversation history, restored when the dashboard is reopened
 - User-controlled long-term memories stored locally in SQLite
+- Memory dashboard to add, search, edit, and delete saved memories
 - Explicit `/remember`, `/memories`, `/memory-search`, `/memory-update`, and `/forget ID` commands
 - Saved memories are added as context to local AI chats; memories are never automatically inferred or saved
 - Secret-pattern checks reject common password, API-key, token, and credential labels
@@ -18,7 +19,7 @@
 - Basic browser security headers and request-size/type validation
 - Safe local command registry: `/help`, `/time`, and `/calc` (arithmetic only; no Python evaluation)
 - Default-deny policy for unregistered and sensitive actions
-- Automated tests for memory, permissions, and request guards
+- Automated tests for memory storage, dashboard API CRUD, permissions, and request guards
 
 ## Requirements
 - Python 3.11+
@@ -84,6 +85,7 @@ sathi/
   static/app.js
 tests/
   test_memory.py
+  test_memory_api.py
   test_permissions.py
   test_request_guard.py
 ```
@@ -99,7 +101,7 @@ tests/
 ## Roadmap
 1. Core + dashboard + local model connection (implementation; runtime verification pending)
 2. Intent router and modular tool registry (safe-command registry implemented)
-3. User-controlled long-term memory and preferences (basic commands implemented; search/update added)
+3. User-controlled long-term memory and preferences (commands + dashboard implemented; verify locally)
 4. Optional Nepali/English voice input and output
 5. Browser/search integrations
 6. Approval UI, audit log and settings
