@@ -93,7 +93,7 @@ def run_command(message: str, memory_store=None, web_searcher=None):
                 if item.get("snippet"):
                     lines.append(f"   {item['snippet']}")
             lines.append("नोट: यी खोज नतिजाका snippets हुन्; महत्वपूर्ण तथ्य मूल स्रोतमा जाँच गर्नुहोस्।")
-            return "\\n".join(lines)
+            return "\n".join(lines)
         except SearchError as exc:
             return "वेब खोज गर्न सकिएन: " + str(exc)
     if command == "/remember":
