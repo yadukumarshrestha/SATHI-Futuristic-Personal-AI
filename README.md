@@ -5,7 +5,8 @@
 ## Current version: 0.6.0
 
 ### Included
-- Responsive JARVIS-inspired HUD dashboard with sidebar navigation, animated neural core, chat workspace, memory vault, voice settings, permission gate and audit log\n- Local-only dashboard at `127.0.0.1:8765`
+- Responsive JARVIS-inspired HUD dashboard with sidebar navigation, animated neural core, chat workspace, memory vault, voice settings, permission gate and audit log
+- Local-only dashboard at `127.0.0.1:8765`
 - Python standard-library backend (no mandatory runtime dependencies)
 - Optional local Ollama model connection
 - SQLite conversation history, restored when the dashboard is reopened
