@@ -60,10 +60,10 @@ def run_command(message: str):
     command, _, argument = message.strip().partition(" ")
     command = command.lower()
     if command == "/help":
-        return ("SATHI safe commands:\\n"
-                "/time — show your computer's local date and time\\n"
-                "/calc 12 * (5 + 3) — calculate basic arithmetic\\n"
-                "/help — show this help\\n"
+        return ("SATHI safe commands:\n"
+                "/time — show your computer's local date and time\n"
+                "/calc 12 * (5 + 3) — calculate basic arithmetic\n"
+                "/help — show this help\n"
                 "Other messages are sent to your configured local AI model.")
     if command == "/time":
         now = datetime.now().astimezone()
