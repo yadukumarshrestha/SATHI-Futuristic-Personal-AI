@@ -34,6 +34,26 @@
       <p class="privacy-note">LOCAL DEVELOPMENT MODE <span>·</span> SENSITIVE ACTIONS REQUIRE APPROVAL</p>
       <p class="memory-hint">MEMORY: /remember category: detail · /memories · /forget ID</p>
     </section>
+    <section class="memory-panel" aria-labelledby="memory-title">
+      <div class="memory-heading">
+        <div><span class="live-dot"></span> <span id="memory-title">YOUR MEMORY VAULT</span></div>
+        <span class="model-label">USER CONTROLLED</span>
+      </div>
+      <form id="memory-form" class="memory-form">
+        <label for="memory-category">Category</label>
+        <input id="memory-category" maxlength="40" placeholder="e.g. Preference" required>
+        <label for="memory-content">Memory</label>
+        <textarea id="memory-content" maxlength="500" rows="2" placeholder="What should SATHI remember?" required></textarea>
+        <button type="submit" id="memory-save">Save memory</button>
+      </form>
+      <div class="memory-tools">
+        <label class="sr-only" for="memory-search">Search saved memories</label>
+        <input id="memory-search" maxlength="100" placeholder="Search saved memories…">
+        <button type="button" id="memory-refresh">Refresh</button>
+      </div>
+      <p id="memory-status" class="memory-status" role="status">Memories are saved only when you add them here.</p>
+      <div id="memory-list" class="memory-list" aria-live="polite"></div>
+    </section>
     <footer>Designed with care <span>·</span> SATHI v0.4.0</footer>
   </main>
   <script src="/app.js"></script>
