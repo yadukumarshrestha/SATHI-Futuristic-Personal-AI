@@ -1,85 +1,58 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080d1c">
-  <title>SATHI — Personal AI</title>
-  <link rel="stylesheet" href="/styles.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#050a12">
+<meta name="description" content="SATHI — a local-first personal AI command center."><title>SATHI — Personal AI Command Center</title>
+<link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
-  <main class="shell">
-    <header class="topbar">
-      <a class="brand" href="/"><span class="brand-mark">S</span><span>SATHI<small>PERSONAL INTELLIGENCE</small></span></a>
-      <div class="system-status"><i id="status-dot"></i><span id="status-text">Checking systems…</span></div>
-    </header>
-    <section class="hero">
-      <div class="eyebrow"><span></span> YOUR PERSONAL AI SPACE</div>
-      <h1>Good to see you.</h1>
-      <p class="subtitle">A new kind of intelligence, built around you.</p>
-      <div class="orb-wrap" aria-hidden="true"><div class="orb"><div class="orb-core"></div><div class="orb-ring ring-one"></div><div class="orb-ring ring-two"></div><div class="orb-ring ring-three"></div></div></div>
-      <div class="assistant-label">SATHI <span>·</span> READY TO LISTEN</div>
-    </section>
-    <section class="chat-panel">
-      <div class="panel-heading"><div><span class="live-dot"></span> CONVERSATION</div><span class="model-label" id="model-label">LOCAL AI</span></div>
-      <div id="messages" class="messages" aria-live="polite">
-        <div class="message assistant"><div class="avatar">S</div><div class="bubble"><b>Namaste! म SATHI हुँ।</b><p>आज म के सहयोग गरूँ? नेपाली वा English मा कुरा गर्न सक्छौँ।</p></div></div>
-      </div>
-      <form id="chat-form" class="composer">
-        <label class="sr-only" for="prompt">Message SATHI</label>
-        <textarea id="prompt" rows="1" placeholder="Message SATHI…" maxlength="4000"></textarea>
-        <button id="voice-start" class="voice-button" type="button" aria-label="Start voice input" title="Start voice input">🎙</button>
-        <button id="send" type="submit" aria-label="Send message"><span>↑</span></button>
-      </form>
-      <div class="voice-toolbar">
-        <button id="voice-stop" type="button" class="voice-stop" disabled>Stop voice</button>
-      </div>
-      <p id="voice-status" class="voice-status" role="status">Voice is off. Press the microphone when you want to speak.</p>
-      <p class="voice-privacy">Voice input uses your browser's speech recognition service and may send audio for processing. Recognized speech is automatically sent to SATHI when listening ends. It is not guaranteed to work offline. Microphone access starts only when you press the microphone button.</p>
-      <p class="privacy-note">LOCAL DEVELOPMENT MODE <span>·</span> SENSITIVE ACTIONS REQUIRE APPROVAL</p>
-      <p class="memory-hint">MEMORY: /remember category: detail · /memories · /forget ID</p>
-    </section>
-    <section class="memory-panel" aria-labelledby="memory-title">
-      <div class="memory-heading">
-        <div><span class="live-dot"></span> <span id="memory-title">YOUR MEMORY VAULT</span></div>
-        <span class="model-label">USER CONTROLLED</span>
-      </div>
-      <form id="memory-form" class="memory-form">
-        <label for="memory-category">Category</label>
-        <input id="memory-category" maxlength="40" placeholder="e.g. Preference" required>
-        <label for="memory-content">Memory</label>
-        <textarea id="memory-content" maxlength="500" rows="2" placeholder="What should SATHI remember?" required></textarea>
-        <button type="submit" id="memory-save">Save memory</button>
-      </form>
-      <div class="memory-tools">
-        <label class="sr-only" for="memory-search">Search saved memories</label>
-        <input id="memory-search" maxlength="100" placeholder="Search saved memories…">
-        <button type="button" id="memory-refresh">Refresh</button>
-      </div>
-      <p id="memory-status" class="memory-status" role="status">Memories are saved only when you add them here.</p>
-      <div id="memory-list" class="memory-list" aria-live="polite"></div>
-    </section>
-    <section class="memory-panel control-panel" aria-labelledby="settings-title">
-      <div class="memory-heading"><div><span class="live-dot"></span> <span id="settings-title">SATHI SETTINGS</span></div><span class="model-label">SAVED LOCALLY</span></div>
-      <div class="settings-form">
-        <label for="voice-language">Voice language</label>
-        <select id="voice-language"><option value="ne-NP">नेपाली</option><option value="en-US">English</option></select>
-        <label class="voice-toggle" for="voice-autospeak"><input id="voice-autospeak" type="checkbox"> Speak replies automatically</label>
-        <p id="settings-status" class="memory-status" role="status">Loading settings…</p>
-      </div>
-    </section>
-    <section class="memory-panel control-panel" aria-labelledby="audit-title">
-      <div class="memory-heading"><div><span class="live-dot"></span> <span id="audit-title">ACTIVITY & SECURITY LOG</span></div><button type="button" id="audit-refresh" class="small-action">Refresh</button></div>
-      <p class="audit-privacy">Only command names and action summaries are recorded. Chat messages and search terms are not stored in this log.</p>
-      <div id="audit-list" class="audit-list" aria-live="polite"><p class="memory-empty">Loading activity…</p></div>
-    </section>
-    <section class="memory-panel control-panel" aria-labelledby="approval-title">
-      <div class="memory-heading"><div><span class="live-dot"></span> <span id="approval-title">ACTION APPROVALS</span></div><span class="model-label">PROTECTED</span></div>
-      <p class="approval-note">No sensitive actions are currently enabled. If a future feature requests a sensitive action, SATHI must show its details and wait for your explicit approval before execution.</p>
-    </section>
-    <footer>Designed with care <span>·</span> SATHI v0.6.0</footer>
-  </main>
-  <script src="/app.js"></script>
-</body>
-</html>
+<div class="scanline" aria-hidden="true"></div><div class="ambient ambient-a" aria-hidden="true"></div><div class="ambient ambient-b" aria-hidden="true"></div>
+<div class="app-shell">
+<aside class="side-rail">
+<a class="brand" href="/" aria-label="SATHI home"><span class="brand-mark"><span>S</span></span><span class="brand-copy">SATHI<small>PERSONAL AI SYSTEM</small></span></a>
+<div class="rail-divider"></div><p class="rail-label">WORKSPACE</p>
+<nav class="side-nav" aria-label="Main navigation">
+<a class="nav-link active" href="#command-center"><span class="nav-icon">⌘</span><span>Command center</span><i></i></a>
+<a class="nav-link" href="#memory-vault"><span class="nav-icon">◈</span><span>Memory vault</span></a>
+<a class="nav-link" href="#system-settings"><span class="nav-icon">⚙</span><span>System settings</span></a>
+<a class="nav-link" href="#activity-log"><span class="nav-icon">≋</span><span>Activity log</span></a>
+</nav>
+<div class="rail-spacer"></div><div class="rail-core"><div class="mini-orb"><span></span></div><p>LOCAL CORE</p><small>Privacy-first intelligence</small><div class="rail-indicator"><i></i> READY STATE</div></div>
+<div class="rail-footer"><span class="footer-lock">▣</span> LOCALHOST ONLY <b>·</b> v0.6.0</div>
+</aside>
+<main class="main-area">
+<header class="topbar"><div class="breadcrumb"><span>SATHI OS</span><b>/</b> COMMAND CENTER</div><div class="topbar-right"><div class="system-status"><i id="status-dot"></i><span id="status-text">Checking systems…</span></div><div class="topbar-separator"></div><div class="secure-label"><span>◈</span> PRIVATE SESSION</div></div></header>
+<section class="command-hero" id="command-center">
+<div class="hero-copy"><div class="eyebrow"><span class="eyebrow-line"></span> PERSONAL INTELLIGENCE INTERFACE <span class="eyebrow-tag">SYS.001</span></div>
+<h1>At your <em>command.</em></h1><p class="subtitle">Your space. Your intelligence. Your rules.</p><div class="hero-meta"><span class="meta-pulse"></span> SATHI CORE <b>·</b> <span id="model-label">LOCAL AI</span></div></div>
+<div class="hero-visual" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div><div class="orbit-tick tick-a"></div><div class="orbit-tick tick-b"></div><div class="core-glow"></div><div class="core-sphere"><span class="core-letter">S</span></div><div class="core-crosshair crosshair-x"></div><div class="core-crosshair crosshair-y"></div><span class="orbit-caption caption-top">NEURAL CORE</span><span class="orbit-caption caption-bottom">ONLINE // STANDBY</span></div>
+<div class="hero-corner corner-tl"></div><div class="hero-corner corner-br"></div></section>
+<div class="section-kicker"><span>01</span> INTERACTION LAYER <i></i><small>VOICE + NATURAL LANGUAGE</small></div>
+<section class="chat-panel" aria-label="SATHI conversation">
+<div class="panel-heading"><div class="panel-title"><span class="heading-icon">◉</span><div><strong>NEURAL INTERFACE</strong><small>SECURE CONVERSATION CHANNEL</small></div></div><div class="panel-live"><i></i> CHANNEL OPEN</div></div>
+<div id="messages" class="messages" aria-live="polite"><div class="message assistant"><div class="avatar">S</div><div class="message-body"><div class="message-meta"><b>SATHI</b><span>CORE MESSAGE</span></div><div class="bubble"><b>Namaste! म SATHI हुँ।</b><p>आज म के सहयोग गरूँ? नेपाली वा English मा कुरा गर्न सक्छौँ।</p></div></div></div></div>
+<form id="chat-form" class="composer"><label class="sr-only" for="prompt">Message SATHI</label><span class="composer-prompt-mark">›_</span><textarea id="prompt" rows="1" placeholder="Transmit a message to SATHI…" maxlength="4000"></textarea><button id="voice-start" class="voice-button" type="button" aria-label="Start voice input" title="Start voice input"><span>◖</span></button><button id="send" type="submit" aria-label="Send message"><span>↑</span></button></form>
+<div class="voice-toolbar"><span class="voice-hint">VOICE INPUT</span><button id="voice-stop" type="button" class="voice-stop" disabled>■ STOP LISTENING</button></div>
+<p id="voice-status" class="voice-status" role="status">Voice is off. Press the microphone when you want to speak.</p>
+<p class="voice-privacy"><span>◈ PRIVACY NOTE</span> Browser speech recognition may send audio to its provider. Speech is automatically sent to SATHI when listening ends; offline operation is not guaranteed.</p>
+<div class="chat-foot"><span><i></i> LOCAL CHANNEL</span><span>ENTER TO SEND <b>·</b> SHIFT + ENTER FOR NEW LINE</span></div>
+</section>
+<div class="section-kicker"><span>02</span> PERSONAL DATA <i></i><small>USER-CONTROLLED MEMORY</small></div>
+<section class="memory-panel" id="memory-vault" aria-labelledby="memory-title">
+<div class="memory-heading"><div class="panel-title"><span class="heading-icon">◈</span><div><strong id="memory-title">MEMORY VAULT</strong><small>YOUR PERSONAL KNOWLEDGE STORE</small></div></div><span class="model-label">USER CONTROLLED</span></div>
+<form id="memory-form" class="memory-form"><label for="memory-category">MEMORY CATEGORY</label><input id="memory-category" maxlength="40" placeholder="e.g. Preferences" required><label for="memory-content">MEMORY CONTENT</label><textarea id="memory-content" maxlength="500" rows="2" placeholder="What should SATHI remember?" required></textarea><button type="submit" id="memory-save"><span>＋</span> SAVE TO VAULT</button></form>
+<div class="memory-tools"><label class="sr-only" for="memory-search">Search saved memories</label><input id="memory-search" maxlength="100" placeholder="⌕  Search your memory vault…"><button type="button" id="memory-refresh">↻ REFRESH</button></div>
+<p id="memory-status" class="memory-status" role="status">Memories are saved only when you add them here.</p><div id="memory-list" class="memory-list" aria-live="polite"></div></section>
+<div class="section-kicker"><span>03</span> SYSTEM CONFIGURATION <i></i><small>LOCAL PREFERENCES</small></div>
+<div class="lower-grid">
+<section class="memory-panel control-panel" id="system-settings" aria-labelledby="settings-title"><div class="memory-heading"><div class="panel-title"><span class="heading-icon">⚙</span><div><strong id="settings-title">VOICE CONFIGURATION</strong><small>ASSISTANT OUTPUT PREFERENCES</small></div></div><span class="model-label">LOCAL SAVE</span></div>
+<div class="settings-form"><label for="voice-language">RECOGNITION LANGUAGE</label><select id="voice-language"><option value="ne-NP">नेपाली · NE-NP</option><option value="en-US">ENGLISH · EN-US</option></select>
+<label class="voice-toggle" for="voice-autospeak"><input id="voice-autospeak" type="checkbox"><span class="toggle-track"></span><span><b>AUTO SPEAK REPLIES</b><small>Read SATHI responses aloud</small></span></label><p id="settings-status" class="memory-status" role="status">Loading settings…</p></div></section>
+<section class="memory-panel control-panel approval-panel" aria-labelledby="approval-title"><div class="memory-heading"><div class="panel-title"><span class="heading-icon">⬡</span><div><strong id="approval-title">PERMISSION GATE</strong><small>PROTECTED ACTION CONTROL</small></div></div><span class="model-label">LOCKED</span></div>
+<div class="approval-content"><div class="approval-shield">▣</div><div><strong>Approval required</strong><p>No sensitive actions are currently enabled. Future protected actions must show their details and wait for your explicit approval.</p></div></div><div class="approval-foot"><span><i></i> DEFAULT-DENY POLICY</span><span>NO AUTO-EXECUTION</span></div></section>
+</div>
+<div class="section-kicker"><span>04</span> SYSTEM TELEMETRY <i></i><small>RECENT LOCAL EVENTS</small></div>
+<section class="memory-panel control-panel audit-panel" id="activity-log" aria-labelledby="audit-title"><div class="memory-heading"><div class="panel-title"><span class="heading-icon">≋</span><div><strong id="audit-title">ACTIVITY & SECURITY LOG</strong><small>LOCAL AUDIT TRAIL</small></div></div><button type="button" id="audit-refresh" class="small-action">↻ REFRESH LOG</button></div>
+<p class="audit-privacy"><span>◈ DATA MINIMIZATION</span> Only command names and action summaries are recorded. Chat messages and search terms are not stored in this log.</p><div id="audit-list" class="audit-list" aria-live="polite"><p class="memory-empty">Loading activity…</p></div></section>
+<footer class="app-footer"><span class="footer-brand">SATHI <b>OS</b></span><span>BUILT FOR PRIVACY. DESIGNED FOR YOU.</span><span>v0.6.0 <i>·</i> LOCAL INSTANCE</span></footer>
+</main></div><script src="/app.js"></script></body></html>
