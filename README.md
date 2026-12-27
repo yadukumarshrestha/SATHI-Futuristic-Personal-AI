@@ -56,7 +56,7 @@ Use an explicit command in the chat:
 /search Nepal latest news
 /search Python 3.15 features
 ```
-Search uses DuckDuckGo's public HTML results, requires an internet connection, and sends the search terms to DuckDuckGo. It returns up to five titles, links, and snippets. SATHI does not automatically open result pages; check important claims at the original source.
+Search tries DuckDuckGo first and falls back to Bing's public RSS search feed if DuckDuckGo blocks the request. Both require an internet connection and receive the search terms. It returns up to five titles, links, and snippets. These public HTML/RSS interfaces are unofficial and may change. SATHI does not automatically open result pages; check important claims at the original source.
 
 ## Memory commands
 ```text
