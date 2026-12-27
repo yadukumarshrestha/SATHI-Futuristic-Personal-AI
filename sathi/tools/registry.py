@@ -60,13 +60,13 @@ def run_command(message: str, memory_store=None):
     command, _, argument = message.strip().partition(" ")
     command = command.lower()
     if command == "/help":
-        return ("SATHI commands:\\n"
-                "/time — show your computer's local date and time\\n"
-                "/calc 12 * (5 + 3) — calculate basic arithmetic\\n"
-                "/remember preference: prefers Nepali replies — save a memory\\n"
-                "/memories — list saved memories\\n"
-                "/forget 3 — delete memory with ID 3\\n"
-                "/help — show this help\\n"
+        return ("SATHI commands:\n"
+                "/time — show your computer's local date and time\n"
+                "/calc 12 * (5 + 3) — calculate basic arithmetic\n"
+                "/remember preference: prefers Nepali replies — save a memory\n"
+                "/memories — list saved memories\n"
+                "/forget 3 — delete memory with ID 3\n"
+                "/help — show this help\n"
                 "Never save passwords, API keys, tokens, or secrets.")
     if command == "/time":
         now = datetime.now().astimezone()
@@ -93,7 +93,7 @@ def run_command(message: str, memory_store=None):
         entries = memory_store.list_memories()
         if not entries:
             return "अहिलेसम्म कुनै Memory सुरक्षित गरिएको छैन।"
-        return "तपाईंका सुरक्षित Memories:\\n" + "\\n".join(
+        return "तपाईंका सुरक्षित Memories:\n" + "\n".join(
             f"#{item['id']} [{item['category']}] {item['content']}" for item in entries
         )
     if command == "/forget":
