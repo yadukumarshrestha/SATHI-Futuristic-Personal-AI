@@ -11,7 +11,7 @@
 - SQLite conversation history, restored when the dashboard is reopened
 - Local Host and same-origin checks to reduce DNS-rebinding and cross-origin request risks
 - Basic browser security headers and request-size/type validation
-- Default-deny policy for unregistered and sensitive actions
+- Safe local command registry: `/help`, `/time`, and `/calc` (arithmetic only; no Python evaluation)\n- Default-deny policy for unregistered and sensitive actions
 - Automated tests for memory, permissions, and request guards
 
 ## Requirements
@@ -82,7 +82,7 @@ tests/
 
 ## Roadmap
 1. Core + dashboard + local model connection (implemented; runtime verification pending)
-2. Intent router and modular tool registry
+2. Intent router and modular tool registry (starter safe-command registry implemented)
 3. Optional Nepali/English voice input and output
 4. User-controlled long-term memory and preferences
 5. Browser/search integrations
