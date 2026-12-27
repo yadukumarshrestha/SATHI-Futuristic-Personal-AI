@@ -18,6 +18,23 @@ function addMessage(role, content) {
   messages.scrollTop = messages.scrollHeight;
 }
 
+async function loadHistory() {
+  try {
+    const response = await fetch("/api/history");
+    if (!response.ok) return;
+    const data = await response.json();
+    if (!Array.isArray(data.messages) || data.messages.length === 0) return;
+    messages.replaceChildren();
+    for (const item of data.messages) {
+      if (["user", "assistant"].includes(item.role) && typeof item.content === "string") {
+        addMessage(item.role, item.content);
+      }
+    }
+  } catch {
+    // Keep the welcome message visible if history cannot be loaded.
+  }
+}
+
 async function refreshStatus() {
   const dot = document.querySelector("#status-dot");
   const label = document.querySelector("#status-text");
@@ -66,5 +83,6 @@ input.addEventListener("keydown", (event) => {
   }
 });
 
+loadHistory();
 refreshStatus();
 setInterval(refreshStatus, 15000);
