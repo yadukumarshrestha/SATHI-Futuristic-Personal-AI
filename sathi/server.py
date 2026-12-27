@@ -10,6 +10,7 @@ from .ai.ollama import chat as ollama_chat, is_available
 from .memory.store import MemoryStore
 from .security.request_guard import allowed_host, allowed_origin
 from .tools.registry import run_command
+from .tools.web_search import search_web
 
 STATIC_DIR = Path(__file__).parent / "static"
 SYSTEM_PROMPT = (
@@ -26,7 +27,7 @@ memory = MemoryStore(config.DB_PATH)
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "SATHI/0.4.0"
+    server_version = "SATHI/0.5.0"
 
     def _send(self, status, body, content_type="application/json; charset=utf-8"):
         encoded = body if isinstance(body, bytes) else body.encode("utf-8")
@@ -58,7 +59,7 @@ class Handler(BaseHTTPRequestHandler):
             self._json(200, {
                 "ok": True,
                 "assistant": "SATHI",
-                "version": "0.4.0",
+                "version": "0.5.0",
                 "ollama_available": is_available(config.OLLAMA_URL),
                 "model": config.OLLAMA_MODEL,
             })
@@ -159,7 +160,7 @@ class Handler(BaseHTTPRequestHandler):
             return
 
         memory.add_message("user", message)
-        tool_reply = run_command(message, memory)
+        tool_reply = run_command(message, memory, web_searcher=search_web)
         if tool_reply is not None:
             memory.add_message("assistant", tool_reply)
             self._json(200, {"reply": tool_reply, "provider": "local-tool"})
