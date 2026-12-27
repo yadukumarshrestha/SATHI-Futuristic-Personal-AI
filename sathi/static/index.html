@@ -29,8 +29,20 @@
       <form id="chat-form" class="composer">
         <label class="sr-only" for="prompt">Message SATHI</label>
         <textarea id="prompt" rows="1" placeholder="Message SATHI…" maxlength="4000"></textarea>
+        <button id="voice-start" class="voice-button" type="button" aria-label="Start voice input" title="Start voice input">🎙</button>
         <button id="send" type="submit" aria-label="Send message"><span>↑</span></button>
       </form>
+      <div class="voice-toolbar">
+        <label for="voice-language">Voice language</label>
+        <select id="voice-language">
+          <option value="ne-NP">नेपाली</option>
+          <option value="en-US">English</option>
+        </select>
+        <label class="voice-toggle" for="voice-autospeak"><input id="voice-autospeak" type="checkbox"> Speak replies</label>
+        <button id="voice-stop" type="button" class="voice-stop" disabled>Stop voice</button>
+      </div>
+      <p id="voice-status" class="voice-status" role="status">Voice is off. Press the microphone when you want to speak.</p>
+      <p class="voice-privacy">Voice input uses your browser's speech recognition service and may send audio for processing. It is not guaranteed to work offline. Microphone access starts only when you press the microphone button.</p>
       <p class="privacy-note">LOCAL DEVELOPMENT MODE <span>·</span> SENSITIVE ACTIONS REQUIRE APPROVAL</p>
       <p class="memory-hint">MEMORY: /remember category: detail · /memories · /forget ID</p>
     </section>
