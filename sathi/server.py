@@ -136,6 +136,6 @@ def run():
     try:
         server.serve_forever()
     except KeyboardInterrupt:
-        print("\\nStopping SATHI...")
+        print("\nStopping SATHI...")
     finally:
         server.server_close()
