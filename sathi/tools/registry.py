@@ -60,13 +60,15 @@ def run_command(message: str, memory_store=None):
     command, _, argument = message.strip().partition(" ")
     command = command.lower()
     if command == "/help":
-        return ("SATHI commands:\n"
-                "/time — show your computer's local date and time\n"
-                "/calc 12 * (5 + 3) — calculate basic arithmetic\n"
-                "/remember preference: prefers Nepali replies — save a memory\n"
-                "/memories — list saved memories\n"
-                "/forget 3 — delete memory with ID 3\n"
-                "/help — show this help\n"
+        return ("SATHI commands:\\n"
+                "/time — show your computer's local date and time\\n"
+                "/calc 12 * (5 + 3) — calculate basic arithmetic\\n"
+                "/remember preference: prefers Nepali replies — save a memory\\n"
+                "/memories — list saved memories\\n"
+                "/memory-search Nepali — search saved memories\\n"
+                "/memory-update 3: new detail — update a saved memory\\n"
+                "/forget 3 — delete memory with ID 3\\n"
+                "/help — show this help\\n"
                 "Never save passwords, API keys, tokens, or secrets.")
     if command == "/time":
         now = datetime.now().astimezone()
@@ -93,9 +95,36 @@ def run_command(message: str, memory_store=None):
         entries = memory_store.list_memories()
         if not entries:
             return "अहिलेसम्म कुनै Memory सुरक्षित गरिएको छैन।"
-        return "तपाईंका सुरक्षित Memories:\n" + "\n".join(
+        return "तपाईंका सुरक्षित Memories:\\n" + "\\n".join(
             f"#{item['id']} [{item['category']}] {item['content']}" for item in entries
         )
+    if command == "/memory-search":
+        if memory_store is None:
+            return "Memory service उपलब्ध छैन।"
+        try:
+            entries = memory_store.search_memories(argument)
+        except ValueError as exc:
+            return "खोज्न सकिएन: " + str(exc)
+        if not entries:
+            return "त्यो शब्दसँग मिल्ने Memory भेटिएन।"
+        return "खोजिएका Memories:\\n" + "\\n".join(
+            f"#{item['id']} [{item['category']}] {item['content']}" for item in entries
+        )
+    if command == "/memory-update":
+        if memory_store is None:
+            return "Memory service उपलब्ध छैन।"
+        memory_id_text, separator, content = argument.partition(":")
+        try:
+            memory_id = int(memory_id_text.strip())
+        except ValueError:
+            return "ढाँचा: /memory-update ID: नयाँ जानकारी"
+        if not separator or memory_id <= 0:
+            return "ढाँचा: /memory-update ID: नयाँ जानकारी"
+        try:
+            updated = memory_store.update_memory(memory_id, content)
+        except ValueError as exc:
+            return "Memory update गर्न सकिएन: " + str(exc)
+        return f"Memory #{memory_id} update भयो।" if updated else f"Memory #{memory_id} भेटिएन।"
     if command == "/forget":
         if memory_store is None:
             return "Memory service उपलब्ध छैन।"
