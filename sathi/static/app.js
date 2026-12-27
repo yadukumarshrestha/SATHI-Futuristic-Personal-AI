@@ -36,11 +36,22 @@ function speakText(text) {
 }
 
 function stopVoice() {
-  if (activeRecognition) {
-    activeRecognition.stop();
-    activeRecognition = null;
-  }
   if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  if (activeRecognition) {
+    // Let onend handle the final transcript so manually stopping also auto-sends it.
+    try {
+      activeRecognition.stop();
+      setVoiceStatus("Finishing speech recognition…");
+    } catch (error) {
+      activeRecognition = null;
+      voiceStart.classList.remove("recording");
+      voiceStart.textContent = "🎙";
+      voiceStart.setAttribute("aria-label", "Start voice input");
+      voiceStop.disabled = true;
+      setVoiceStatus("Could not stop microphone: " + error.message, true);
+    }
+    return;
+  }
   voiceStart.classList.remove("recording");
   voiceStart.textContent = "🎙";
   voiceStart.setAttribute("aria-label", "Start voice input");
