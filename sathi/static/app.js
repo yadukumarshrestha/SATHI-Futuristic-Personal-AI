@@ -140,16 +140,63 @@ function renderMemories(items) {
     const edit = document.createElement("button");
     edit.type = "button";
     edit.textContent = "Edit";
-    edit.addEventListener("click", async () => {
-      const next = window.prompt("Edit this memory:", item.content);
-      if (next === null || next.trim() === "" || next === item.content) return;
-      try {
-        await memoryRequest("update", {id: item.id, content: next});
-        setMemoryStatus("Memory #" + item.id + " updated.");
-        await loadMemories();
-      } catch (error) {
-        setMemoryStatus(error.message, true);
+    edit.addEventListener("click", () => {
+      const existingEditor = card.querySelector(".memory-edit-form");
+      if (existingEditor) {
+        existingEditor.remove();
+        edit.textContent = "Edit";
+        return;
       }
+
+      const editor = document.createElement("form");
+      editor.className = "memory-edit-form";
+      const field = document.createElement("textarea");
+      field.maxLength = 500;
+      field.rows = 3;
+      field.value = item.content;
+      field.setAttribute("aria-label", "Edit memory content");
+      const controls = document.createElement("div");
+      controls.className = "memory-edit-actions";
+      const save = document.createElement("button");
+      save.type = "submit";
+      save.textContent = "Save changes";
+      const cancel = document.createElement("button");
+      cancel.type = "button";
+      cancel.className = "secondary";
+      cancel.textContent = "Cancel";
+      cancel.addEventListener("click", () => {
+        editor.remove();
+        edit.textContent = "Edit";
+      });
+      controls.append(save, cancel);
+      editor.append(field, controls);
+      details.append(editor);
+      field.focus();
+      edit.textContent = "Close editor";
+
+      editor.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const next = field.value.trim();
+        if (!next) {
+          setMemoryStatus("Memory content cannot be empty.", true);
+          field.focus();
+          return;
+        }
+        if (next === item.content) {
+          editor.remove();
+          edit.textContent = "Edit";
+          return;
+        }
+        save.disabled = true;
+        try {
+          await memoryRequest("update", {id: item.id, content: next});
+          setMemoryStatus("Memory #" + item.id + " updated.");
+          await loadMemories();
+        } catch (error) {
+          setMemoryStatus(error.message, true);
+          save.disabled = false;
+        }
+      });
     });
     const remove = document.createElement("button");
     remove.type = "button";
