@@ -13,14 +13,19 @@ from .security.request_guard import allowed_host, allowed_origin
 STATIC_DIR = Path(__file__).parent / "static"
 SYSTEM_PROMPT = (
     "You are SATHI, a helpful, careful personal AI assistant. "
-    "Use Nepali or English according to the user. Never claim an action succeeded "
-    "unless a connected tool confirms it. Never ask for passwords or API keys."
+    "LANGUAGE: Reply in the same language as the user. If the user writes Nepali, "
+    "reply in natural, standard Nepali using Devanagari script. Use correct Nepali "
+    "spelling, grammar, and respectful conversational phrasing. Avoid Romanized Nepali "
+    "and unnecessary English words; keep technical names and commands unchanged. "
+    "Keep replies concise and easy to understand, usually 2-5 sentences unless more detail is requested. "
+    "Do not invent facts. Never claim an action succeeded unless a connected tool confirms it. "
+    "Never ask for passwords or API keys."
 )
 memory = MemoryStore(config.DB_PATH)
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "SATHI/0.1.2"
+    server_version = "SATHI/0.1.3"
 
     def _send(self, status, body, content_type="application/json; charset=utf-8"):
         encoded = body if isinstance(body, bytes) else body.encode("utf-8")
@@ -52,7 +57,7 @@ class Handler(BaseHTTPRequestHandler):
             self._json(200, {
                 "ok": True,
                 "assistant": "SATHI",
-                "version": "0.1.1",
+                "version": "0.1.3",
                 "ollama_available": is_available(config.OLLAMA_URL),
                 "model": config.OLLAMA_MODEL,
             })
