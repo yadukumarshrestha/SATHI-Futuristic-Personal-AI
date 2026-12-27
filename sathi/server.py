@@ -1,7 +1,7 @@
 """Local-only HTTP server and API routes."""
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import urlparse, parse_qs
 import json
 import mimetypes
 
@@ -66,6 +66,14 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/history":
             self._json(200, {"messages": memory.recent_messages(30)})
             return
+        if path == "/api/memories":
+            query = parse_qs(urlparse(self.path).query).get("q", [""])[0].strip()
+            try:
+                entries = memory.search_memories(query) if query else memory.list_memories()
+                self._json(200, {"memories": entries})
+            except ValueError as exc:
+                self._json(400, {"error": str(exc)})
+            return
 
         relative = "index.html" if path == "/" else path.lstrip("/")
         target = (STATIC_DIR / relative).resolve()
@@ -84,7 +92,8 @@ class Handler(BaseHTTPRequestHandler):
         if not allowed_origin(self.headers.get("Origin"), config.PORT):
             self._json(403, {"error": "Cross-origin requests are not allowed."})
             return
-        if urlparse(self.path).path != "/api/chat":
+        route = urlparse(self.path).path
+        if route not in ("/api/chat", "/api/memories"):
             self._json(404, {"error": "Not found"})
             return
         if self.headers.get_content_type() != "application/json":
@@ -113,6 +122,31 @@ class Handler(BaseHTTPRequestHandler):
                 return
         except (ValueError, UnicodeDecodeError):
             self._json(400, {"error": "Invalid request."})
+            return
+
+        if route == "/api/memories":
+            action = payload.get("action")
+            try:
+                if action == "save":
+                    memory_id = memory.save_memory(payload.get("category", ""), payload.get("content", ""))
+                    self._json(201, {"ok": True, "id": memory_id})
+                elif action == "update":
+                    memory_id = int(payload.get("id", 0))
+                    updated = memory.update_memory(memory_id, payload.get("content", ""))
+                    if not updated:
+                        self._json(404, {"error": "Memory not found."})
+                    else:
+                        self._json(200, {"ok": True, "id": memory_id})
+                elif action == "delete":
+                    memory_id = int(payload.get("id", 0))
+                    if memory.delete_memory(memory_id):
+                        self._json(200, {"ok": True, "id": memory_id})
+                    else:
+                        self._json(404, {"error": "Memory not found."})
+                else:
+                    self._json(400, {"error": "Unsupported memory action."})
+            except (TypeError, ValueError) as exc:
+                self._json(400, {"error": str(exc) or "Invalid memory request."})
             return
 
         memory.add_message("user", message)
