@@ -2,7 +2,7 @@
 
 **SATHI** is an independent, lightweight personal AI assistant built with a modular, privacy-first architecture. This is a clean-room implementation inspired by general personal-assistant concepts; it is not a fork of J.A.R.V.I.S.
 
-## Current version: 0.5.0
+## Current version: 0.6.0
 
 ### Included
 - Local-only dashboard at `127.0.0.1:8765`
@@ -19,9 +19,9 @@
 - Local Host and same-origin checks to reduce DNS-rebinding and cross-origin request risks
 - Basic browser security headers and request-size/type validation
 - Safe command registry: `/help`, `/time`, `/calc`, and read-only `/search` (arithmetic only; no Python evaluation)
-- Read-only web search through DuckDuckGo HTML; queries are sent to DuckDuckGo and arbitrary user-supplied URLs are never fetched
+- Read-only web search through DuckDuckGo HTML with Bing RSS fallback; queries are sent to the search providers and arbitrary user-supplied URLs are never fetched
 - Default-deny policy for unregistered and sensitive actions
-- Automated tests for memory storage, dashboard API CRUD, permissions, and request guards
+- Local settings API for voice language and reply speech preference\n- Privacy-conscious audit log for explicit tool commands, memory changes, and settings updates; message text and search queries are not recorded\n- Automated tests for memory storage, dashboard API CRUD, settings, audit events, permissions, and request guards
 
 ## Requirements
 - Python 3.11+
