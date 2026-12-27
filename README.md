@@ -11,7 +11,8 @@
 - SQLite conversation history, restored when the dashboard is reopened
 - Local Host and same-origin checks to reduce DNS-rebinding and cross-origin request risks
 - Basic browser security headers and request-size/type validation
-- Safe local command registry: `/help`, `/time`, and `/calc` (arithmetic only; no Python evaluation)\n- Default-deny policy for unregistered and sensitive actions
+- Safe local command registry: `/help`, `/time`, and `/calc` (arithmetic only; no Python evaluation)
+- Default-deny policy for unregistered and sensitive actions
 - Automated tests for memory, permissions, and request guards
 
 ## Requirements
