@@ -21,7 +21,9 @@
 - Safe command registry: `/help`, `/time`, `/calc`, and read-only `/search` (arithmetic only; no Python evaluation)
 - Read-only web search through DuckDuckGo HTML with Bing RSS fallback; queries are sent to the search providers and arbitrary user-supplied URLs are never fetched
 - Default-deny policy for unregistered and sensitive actions
-- Local settings API for voice language and reply speech preference\n- Privacy-conscious audit log for explicit tool commands, memory changes, and settings updates; message text and search queries are not recorded\n- Automated tests for memory storage, dashboard API CRUD, settings, audit events, permissions, and request guards
+- Local settings API for voice language and reply speech preference
+- Privacy-conscious audit log for explicit tool commands, memory changes, and settings updates; message text and search queries are not recorded
+- Automated tests for memory storage, dashboard API CRUD, settings, audit events, permissions, and request guards
 
 ## Requirements
 - Python 3.11+
@@ -95,6 +97,7 @@ sathi/
   security/request_guard.py
   tools/registry.py
   tools/web_search.py
+  state.py
   static/index.html
   static/styles.css
   static/app.js
@@ -120,7 +123,7 @@ tests/
 3. User-controlled long-term memory and preferences (commands + dashboard implemented; verify locally)
 4. Optional Nepali/English browser voice input and output (initial implementation; browser/device testing required)
 5. Read-only web search integration (initial implementation; provider/network testing required)
-6. Approval UI, audit log and settings
+6. Approval UI, audit log and settings (audit/settings backend and dashboard panels implemented; approval queue remains a protected placeholder until sensitive tools exist)
 7. Packaging, cross-platform testing and release
 
 ## License
