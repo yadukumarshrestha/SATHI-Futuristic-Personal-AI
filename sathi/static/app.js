@@ -201,6 +201,7 @@ form.addEventListener("submit", async (event) => {
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || "Request failed");
     addMessage("assistant", data.reply);
+    await loadAuditLog();
   } catch (error) {
     addMessage("assistant", `माफ गर्नुहोस्, request पूरा भएन: ${error.message}`);
   } finally {
@@ -326,6 +327,7 @@ function renderMemories(items) {
           await memoryRequest("update", {id: item.id, content: next});
           setMemoryStatus("Memory #" + item.id + " updated.");
           await loadMemories();
+          await loadAuditLog();
         } catch (error) {
           setMemoryStatus(error.message, true);
           save.disabled = false;
@@ -342,6 +344,7 @@ function renderMemories(items) {
         await memoryRequest("delete", {id: item.id});
         setMemoryStatus("Memory #" + item.id + " deleted.");
         await loadMemories();
+        await loadAuditLog();
       } catch (error) {
         setMemoryStatus(error.message, true);
       }
@@ -377,6 +380,7 @@ memoryForm.addEventListener("submit", async (event) => {
     memoryForm.reset();
     setMemoryStatus("Memory #" + result.id + " saved.");
     await loadMemories();
+    await loadAuditLog();
   } catch (error) {
     setMemoryStatus(error.message, true);
   } finally {
