@@ -66,7 +66,25 @@
       <p id="memory-status" class="memory-status" role="status">Memories are saved only when you add them here.</p>
       <div id="memory-list" class="memory-list" aria-live="polite"></div>
     </section>
-    <footer>Designed with care <span>·</span> SATHI v0.5.0</footer>
+    <section class="memory-panel control-panel" aria-labelledby="settings-title">
+      <div class="memory-heading"><div><span class="live-dot"></span> <span id="settings-title">SATHI SETTINGS</span></div><span class="model-label">SAVED LOCALLY</span></div>
+      <div class="settings-form">
+        <label for="voice-language">Voice language</label>
+        <select id="voice-language"><option value="ne-NP">नेपाली</option><option value="en-US">English</option></select>
+        <label class="voice-toggle" for="voice-autospeak"><input id="voice-autospeak" type="checkbox"> Speak replies automatically</label>
+        <p id="settings-status" class="memory-status" role="status">Loading settings…</p>
+      </div>
+    </section>
+    <section class="memory-panel control-panel" aria-labelledby="audit-title">
+      <div class="memory-heading"><div><span class="live-dot"></span> <span id="audit-title">ACTIVITY & SECURITY LOG</span></div><button type="button" id="audit-refresh" class="small-action">Refresh</button></div>
+      <p class="audit-privacy">Only command names and action summaries are recorded. Chat messages and search terms are not stored in this log.</p>
+      <div id="audit-list" class="audit-list" aria-live="polite"><p class="memory-empty">Loading activity…</p></div>
+    </section>
+    <section class="memory-panel control-panel" aria-labelledby="approval-title">
+      <div class="memory-heading"><div><span class="live-dot"></span> <span id="approval-title">ACTION APPROVALS</span></div><span class="model-label">PROTECTED</span></div>
+      <p class="approval-note">No sensitive actions are currently enabled. If a future feature requests a sensitive action, SATHI must show its details and wait for your explicit approval before execution.</p>
+    </section>
+    <footer>Designed with care <span>·</span> SATHI v0.6.0</footer>
   </main>
   <script src="/app.js"></script>
 </body>
