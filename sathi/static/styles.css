@@ -29,3 +29,11 @@
 .memory-actions button.danger{border-color:#70414e;color:#ffb4bd;background:#321d2a}
 .memory-empty{margin:0;padding:12px;color:#8395b2;font-size:12px;text-align:center}
 @media(max-width:560px){.memory-heading{padding:0 14px}.memory-form{padding:15px 14px 10px}.memory-tools{padding:4px 14px 8px}.memory-status{padding-left:14px;padding-right:14px}.memory-list{padding:0 14px 14px}.memory-item{flex-direction:column}.memory-actions{align-self:flex-end}}
+
+.memory-edit-form{display:grid;gap:8px;margin-top:10px}
+.memory-edit-form textarea{width:100%;min-width:0;resize:vertical;max-height:140px;border:1px solid #47718b;border-radius:9px;background:#081326;color:#eff6ff;padding:10px 12px;font:13px/1.5 'Segoe UI',sans-serif;outline:none}
+.memory-edit-form textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #62cfe411}
+.memory-edit-actions{display:flex;flex-wrap:wrap;gap:7px}
+.memory-edit-actions button{border:1px solid #47718b;border-radius:9px;background:linear-gradient(135deg,#75e4ef,#8a8cff);color:#081426;padding:7px 10px;font-size:10px;font-weight:700;cursor:pointer}
+.memory-edit-actions button.secondary{background:#142238;color:#b8c8e4;border-color:var(--line)}
+.memory-edit-actions button:disabled{opacity:.5;cursor:wait}
