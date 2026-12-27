@@ -13,6 +13,12 @@ def chat(base_url: str, model: str, messages: list[dict], timeout: int = 90) -> 
         "model": model,
         "messages": messages,
         "stream": False,
+        "keep_alive": "10m",
+        "options": {
+            "temperature": 0.3,
+            "num_ctx": 2048,
+            "num_predict": 180,
+        },
     }).encode("utf-8")
     request = Request(
         f"{base_url}/api/chat",
